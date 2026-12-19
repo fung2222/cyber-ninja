@@ -596,3 +596,8 @@ html[data-lang="en"] .title-en { font-family: var(--font-zh); letter-spacing: 3p
   .hangar-head .hangar-title { display: flex; flex-direction: column; gap: 2px; font-size: 15px; letter-spacing: 2px; }
   .hangar-head .hangar-title em { flex: none; white-space: normal; font-size: 8px; line-height: 1.35; }
 }
+
+/* 2026-12-20 TAGLINE-CLAMP-001: kit renders .menu-brand .tagline as -webkit-box with
+   -webkit-line-clamp:3; long <br>-separated chunks become over-wide centred flex items
+   clipped mid-word. Revert to normal block flow (harmless for short copy). */
+.menu-brand .tagline { display: block; -webkit-line-clamp: unset; overflow: visible; }
