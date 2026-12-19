@@ -589,3 +589,10 @@ html[data-lang="en"] .title-en { font-family: var(--font-zh); letter-spacing: 3p
    (they lost the old .action-dock rule when they moved to the bottom-right corner) */
 .skill-stack { pointer-events: none; }
 .skill-stack .od-btn, .skill-stack .ult-btn { pointer-events: auto; touch-action: none; }
+
+/* 2026-12-20 hangar header on phones: stack the small subtitle under the title instead of
+   ellipsis-clipping it into "3 airfram…". Title column layout keeps the back arrow clear. */
+@media (max-width: 430px) {
+  .hangar-head .hangar-title { display: flex; flex-direction: column; gap: 2px; font-size: 15px; letter-spacing: 2px; }
+  .hangar-head .hangar-title em { flex: none; white-space: normal; font-size: 8px; line-height: 1.35; }
+}
